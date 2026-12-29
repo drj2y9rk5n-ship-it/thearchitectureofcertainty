@@ -29,6 +29,17 @@ PUBLIC_PROPS = {
     'Stories.dc.html': {'previewClearance': 0},
     'Main.dc.html': {'startOpen': False},
 }
+HOME_BUTTON = (
+    '<a href="index.html" class="aoc-home" aria-label="Back to the home page">&#8592; Home</a>\n'
+    '<style>.aoc-home{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-block;'
+    'padding:12px 18px;background:#161412;color:#F3DEC1;text-decoration:none;'
+    "font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:13px;"
+    'letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 #D9431E}'
+    '.aoc-home:hover{background:#8F2C0E;color:#F3DEC1}'
+    '.aoc-home:focus-visible{outline:3px solid #2F6B6E;outline-offset:3px}'
+    '@media (max-width:600px){.aoc-home{right:12px;bottom:12px;padding:10px 14px;font-size:12px}}'
+    '@media print{.aoc-home{display:none}}</style>'
+)
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 assets = json.load(open(os.path.join(HERE, 'assets.json')))
 
@@ -120,6 +131,7 @@ def build_page(name):
         code = strip_drafts(code)
     code = rewrite(code).replace('</script', '<\\/script')
     url = 'https://' + DOMAIN + '/' + ('' if out_name == 'index.html' else out_name)
+    home_button = '' if out_name == 'index.html' else HOME_BUTTON
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -137,6 +149,7 @@ def build_page(name):
 </head>
 <body>
 <div id="dc-root"></div>
+{home_button}
 <noscript><p style="font-family: Georgia, serif; padding: 32px;">This site needs JavaScript to show the books, the Record and the stories.</p></noscript>
 <script src="dc.js"></script>
 <script>window.DC_TREE = {tree};</script>
@@ -152,7 +165,8 @@ DC.mount(Component, {json.dumps(props)});
 
 
 def main():
-    os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
+    shutil.rmtree(os.path.join(OUT, 'assets'), ignore_errors=True)
+    os.makedirs(os.path.join(OUT, 'assets'))
     shutil.copy(os.path.join(HERE, 'dc.js'), os.path.join(OUT, 'dc.js'))
     used = set()
     for name in PAGES:
