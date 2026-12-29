@@ -17,7 +17,7 @@ DOMAIN = 'thearchitectureofcertainty.com'
 PAGES = {  # canvas file -> (output file, description)
     'Home.dc.html': ('index.html', 'A five-book political science fiction series by Amelia E. Porter. Read, play, and explore the Historical Record.'),
     'Record.dc.html': ('record.html', 'The Historical Record: primary sources from Geneva, the Covenant and beyond, unlocked book by book.'),
-    'Stories.dc.html': ('stories.html', 'The Argosy Stories: five companion stories, one unlocked with each book.'),
+    'Stories.dc.html': ('stories.html', 'The Argosy Stories: five companion stories from the DSV-714 Argosy. The first is free to read; the rest are a gift for newsletter readers.'),
     'Main.dc.html': ('evolution.html', 'How this story was made: from a 2012 draft to The Architecture of Certainty.'),
     'Process.dc.html': ('process.html', 'From prompt to page: the first chapter, from outline to engine draft to the book.'),
     'Versions.dc.html': ('versions.html', 'The three versions of the first chapter, side by side.'),
