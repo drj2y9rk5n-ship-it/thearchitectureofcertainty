@@ -26,7 +26,7 @@ PAGES = {  # canvas file -> (output file, description)
 }
 PUBLIC_PROPS = {
     'Record.dc.html': {'previewClearance': 0, 'showDrafts': False},
-    'Stories.dc.html': {'previewClearance': 0},
+    'Stories.dc.html': {'previewGift': False},
     'Main.dc.html': {'startOpen': False},
 }
 HOME_BUTTON = (
