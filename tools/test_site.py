@@ -58,7 +58,7 @@ with sync_playwright() as p:
     check('record: retired code refused', 'NO RECORD MATCHES' in page.inner_text('#dc-root').upper(), '')
 
     # Stories: locked, then unlock and read
-    page.goto(BASE + 'stories.html'); page.wait_for_timeout(400)
+    page.goto(BASE + 'stories.html'); page.evaluate('localStorage.clear()'); page.reload(); page.wait_for_timeout(400)
     check('stories: all sealed at public', page.locator('text=Clearance required').count() == 5, str(page.locator('text=Clearance required').count()))
     page.fill('#stcode', 'residual'); page.locator('#stcode').press('Enter'); page.wait_for_timeout(300)
     page.locator('button:has-text("Read")').first.click(); page.wait_for_timeout(400)

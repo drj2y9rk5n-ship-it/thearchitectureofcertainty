@@ -35,6 +35,13 @@ class Component extends DCLogic {
     super(props);
     this.state = { tier: null, code: '', msg: 'idle', newCount: 0, conflictNew: false, thirdNew: false, open: null, seen: null, storyNew: [] };
   }
+  storedTier() {
+    // One code unlocks the whole site: the highest book cleared is remembered in this browser.
+    try { return Math.max(0, Math.min(5, parseInt(localStorage.getItem('aoc-clearance') || '0', 10) || 0)); } catch (e) { return 0; }
+  }
+  storeTier(t) {
+    try { if (t > 0) localStorage.setItem('aoc-clearance', String(t)); else localStorage.removeItem('aoc-clearance'); } catch (e) {}
+  }
   tiers() {
     return ['Public', 'The Errant Variable', 'The Calculus of Choice', 'The Limits of Consequence', 'The Division of Cost', 'The Economy of Peace'];
   }
@@ -47,7 +54,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const T = this.tiers();
-    const tier = this.state.tier === null ? (this.props.previewClearance ?? 5) : this.state.tier;
+    const tier = this.state.tier === null ? Math.max(this.props.previewClearance ?? 5, this.storedTier()) : this.state.tier;
     const drafts = this.props.showDrafts ?? true;
     const all = this.entries().filter((e) => drafts || !e.draft);
     const visible = all.filter((e) => e.tier <= tier).sort((a, b) => a.key - b.key);
@@ -120,9 +127,10 @@ class Component extends DCLogic {
         // The Argosy Stories live on their own page; the clearance bar only announces them.
         const argosy = [['Ship in a Bottle', 1], ['Lightning Strikes Twice', 2], ['The Weather on Titan', 3], ['The Distance Between', 4], ['The Next Watch', 5]];
         const storyNew = argosy.filter((a) => a[1] > tier && a[1] <= next).map((a) => a[0]);
+        this.storeTier(next);
         this.setState({ tier: next, msg: 'ok', newCount: gained.length, conflictNew, thirdNew: tier < 3 && next >= 3, code: '', seen, storyNew });
       },
-      lower: () => this.setState({ tier: 0, msg: 'idle', open: null, code: '', storyNew: [], seen: new Set(all.filter((e) => e.tier === 0).map((e) => e.id)) }),
+      lower: () => this.storeTier(0) || this.setState({ tier: 0, msg: 'idle', open: null, code: '', storyNew: [], seen: new Set(all.filter((e) => e.tier === 0).map((e) => e.id)) }),
       msgOk: this.state.msg === 'ok',
       msgBad: this.state.msg === 'bad',
       msgNew: this.state.newCount === 1 ? '1 additional primary source identified.' : this.state.newCount + ' additional primary sources identified.',

@@ -30,7 +30,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2F6B
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tier: null, code: '', msg: 'idle', gained: [], story: null };
+    let story = null;
+    try { const m = /^#(?:story-)?([1-5])$/.exec(window.location.hash); if (m) story = Number(m[1]); } catch (e) {}
+    this.state = { tier: null, code: '', msg: 'idle', gained: [], story };
+  }
+  storedTier() {
+    // One code unlocks the whole site: the highest book cleared is remembered in this browser.
+    try { return Math.max(0, Math.min(5, parseInt(localStorage.getItem('aoc-clearance') || '0', 10) || 0)); } catch (e) { return 0; }
+  }
+  storeTier(t) {
+    try { if (t > 0) localStorage.setItem('aoc-clearance', String(t)); else localStorage.removeItem('aoc-clearance'); } catch (e) {}
   }
   tiers() {
     return ['Public', 'The Errant Variable', 'The Calculus of Choice', 'The Limits of Consequence', 'The Division of Cost', 'The Economy of Peace'];
@@ -46,7 +55,7 @@ class Component extends DCLogic {
   renderVals() {
     const T = this.tiers();
     const all = this.stories();
-    const tier = this.state.tier === null ? (this.props.previewClearance ?? 5) : this.state.tier;
+    const tier = this.state.tier === null ? Math.max(this.props.previewClearance ?? 5, this.storedTier()) : this.state.tier;
     const count = (s) => s.paras.reduce((n, p) => n + (typeof p === 'string' ? p : p.map((r) => r[0]).join('')).split(/\s+/).filter(Boolean).length, 0);
     const open = all.filter((s) => s.tier <= tier);
     const cur = all.find((s) => s.n === this.state.story && s.tier <= tier) || null;
@@ -77,9 +86,10 @@ class Component extends DCLogic {
         if (!hit) { this.setState({ msg: this.state.code.trim() ? 'bad' : 'idle' }); return; }
         const nextTier = Math.max(tier, hit);
         const gained = all.filter((s) => s.tier > tier && s.tier <= nextTier).map((s) => s.title);
+        this.storeTier(nextTier);
         this.setState({ tier: nextTier, msg: 'ok', gained, code: '' });
       },
-      lower: () => this.setState({ tier: 0, msg: 'idle', gained: [], code: '', story: null }),
+      lower: () => this.storeTier(0) || this.setState({ tier: 0, msg: 'idle', gained: [], code: '', story: null }),
       msgOk: this.state.msg === 'ok',
       msgBad: this.state.msg === 'bad',
       msgText: g.length ? 'New story unlocked: ' + g.join(', ') : 'Clearance confirmed. No new stories.'
