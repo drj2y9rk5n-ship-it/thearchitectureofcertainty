@@ -124,8 +124,8 @@ class Component extends DCLogic {
         const before = new Set(visible.map((e) => e.id));
         const gained = all.filter((e) => e.tier <= next && !before.has(e.id));
         const conflictNew = all.some((e) => (e.attach || []).some((a) => a.conflict && a.tier > tier && a.tier <= next));
-        // The Argosy Stories live on their own page; the clearance bar only announces them.
-        const argosy = [['Ship in a Bottle', 1], ['Lightning Strikes Twice', 2], ['The Weather on Titan', 3], ['The Distance Between', 4], ['The Next Watch', 5]];
+        // The Argosy Stories live on their own page.
+        const argosy = []; // The Argosy Stories are public (author, Dec 28), so no code announces them.
         const storyNew = argosy.filter((a) => a[1] > tier && a[1] <= next).map((a) => a[0]);
         this.storeTier(next);
         this.setState({ tier: next, msg: 'ok', newCount: gained.length, conflictNew, thirdNew: tier < 3 && next >= 3, code: '', seen, storyNew });

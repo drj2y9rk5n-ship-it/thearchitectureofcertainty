@@ -49,7 +49,7 @@ with sync_playwright() as p:
     page.fill('#tlcode', 'contradiction'); page.locator('#tlcode').press('Enter'); page.wait_for_timeout(400)
     t = page.inner_text('#dc-root')
     check('record: code opens Limits', 'THE LIMITS OF CONSEQUENCE' in t.upper(), '')
-    check('record: story flag shows', 'unlocked' in t.lower(), '')
+    check('record: no story flag (stories are public)', 'story unlocked' not in t.lower() and 'stories unlocked' not in t.lower(), '')
     check('record: Mischri column at Limits', 'MISCHRI' in t.upper(), '')
     cards1 = page.locator('article, li').count()
     check('record: more entries after code', cards1 > cards0, '%d -> %d' % (cards0, cards1))
@@ -57,10 +57,10 @@ with sync_playwright() as p:
     page.fill('#tlcode', 'synchronization'); page.locator('#tlcode').press('Enter'); page.wait_for_timeout(300)
     check('record: retired code refused', 'NO RECORD MATCHES' in page.inner_text('#dc-root').upper(), '')
 
-    # Stories: locked, then unlock and read
+    # Stories: all five public, no code
     page.goto(BASE + 'stories.html'); page.evaluate('localStorage.clear()'); page.reload(); page.wait_for_timeout(400)
-    check('stories: all sealed at public', page.locator('text=Clearance required').count() == 5, str(page.locator('text=Clearance required').count()))
-    page.fill('#stcode', 'residual'); page.locator('#stcode').press('Enter'); page.wait_for_timeout(300)
+    reads = page.locator('button:has-text("Read ·")').count()
+    check('stories: all five open at public', reads == 5 and page.locator('text=Clearance required').count() == 0 and page.locator('#stcode').count() == 0, '%d read buttons' % reads)
     page.locator('button:has-text("Read")').first.click(); page.wait_for_timeout(400)
     t = page.inner_text('#dc-root')
     check('stories: reader opens Ship in a Bottle', 'SHIP IN A BOTTLE' in t.upper() and len(t) > 5000, '%d chars' % len(t))
