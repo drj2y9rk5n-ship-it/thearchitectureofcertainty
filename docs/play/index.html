@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find Covenant · The Fabrication Yard</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{--ink:#161412;--rust:#8F2C0E;--paper:#F3DEC1;--orange:#D9431E;--teal:#2F6B6E;--serif:'Source Serif 4',Georgia,serif;--sans:'Archivo',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;margin:0;background:var(--paper);color:var(--ink);font:19px/1.52 var(--serif)}body:after{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' opacity='.19' d='M0 0H170V170H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none;z-index:4}
+main,header,footer{width:min(1180px,92%);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:2px solid}footer{padding:18px 0;border-top:1px solid;margin-top:35px}button,summary,.label,header,footer,th,caption{font:800 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1px}button,summary{cursor:pointer}button{padding:13px 16px;border:1px solid var(--ink);background:transparent;color:inherit;min-height:44px}button:hover,button[aria-pressed=true]{background:#e7cba9}button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.plain{border:none;text-decoration:underline;text-underline-offset:4px;padding:6px}.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:13px}.logo{width:34px;height:34px;border:2px solid;border-radius:50%;position:relative;background:linear-gradient(135deg,transparent 47%,var(--ink) 48% 52%,transparent 53%)}.logo:before{content:'';position:absolute;inset:7px;border-radius:100%;background:var(--ink)}
+h1,h2,p{margin:0}h1,h2{font-family:'Anton',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.005em;line-height:1.14;font-weight:400;overflow-wrap:anywhere}h1{font-size:clamp(40px,6.8vw,94px)}h2{font-size:clamp(28px,3vw,43px);margin:9px 0 18px}p+p{margin-top:.63em}.label{color:var(--rust)}.title{padding:24px 0 18px;overflow:hidden}.title .label{margin-bottom:6px}.scene{position:relative;background:#192828;isolation:isolate}.scene svg{display:block;width:100%;height:auto}.tag{position:absolute;bottom:14px;left:16px;background:#14201feb;color:#fff0ce;padding:6px 10px;font:500 12px var(--mono);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;margin-top:26px}aside{border-left:1px solid;padding-left:9%}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.card{background:#ebd5b3;padding:18px;border-top:3px double;font:400 15px/1.55 var(--mono);margin:12px 0}.card strong{display:block;margin-top:10px}.line{margin-top:16px}.hint{margin-top:20px;font-size:17px}summary{padding:10px 0;color:var(--rust)}table{border-collapse:collapse;width:100%;font:400 16px var(--mono);margin:12px 0}td,th{padding:11px 3px;border-bottom:1px solid #a79982;text-align:right}td:first-child,th:first-child{text-align:left}caption{text-align:left;color:var(--rust);padding:10px 0}.note{background:#ffefcd;box-shadow:1px 3px 8px #35220b2a;margin:16px 4px;padding:22px;font:italic 19px/1.5 var(--serif);transform:rotate(-.6deg)}dialog{color:inherit;background:var(--paper);width:min(560px,94%);border:2px solid;padding:24px}dialog::backdrop{background:#101b1ccc}#status{color:var(--rust);font-weight:bold;margin-top:12px}.diagram{width:100%;display:block;margin:12px 0}.small{font:400 14px/1.5 var(--mono)}.bar{height:9px;background:#ccbaa1;margin:6px 0 14px}.bar i{display:block;background:var(--teal);height:100%}#view:focus{outline:none}
+@media(max-width:760px){body{font-size:17px}.grid{display:block}aside{border:0;border-top:1px solid;margin-top:24px;padding:20px 0 0}.scene svg{height:200px;width:100%;object-fit:cover}.scene{overflow:hidden}.scene svg{width:740px;margin-left:calc(50% - 370px)}.tag{font-size:10px;bottom:6px;left:6px}header{padding:9px 0}.brand{font-size:10px;gap:6px;max-width:52%}.logo{flex:none;width:26px;height:26px}.title{padding:18px 0 12px}h1{font-size:9.9vw}.actions button{flex-grow:1}footer{font-size:10px}.grid{margin-top:18px}}
+
+aside .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+aside button{text-align:left;padding:12px 16px;width:100%}
+.mission{margin-top:20px}
+.hint{margin-top:22px;font-size:18px}
+.hint summary{display:flex;align-items:center;gap:12px;width:fit-content;background:var(--rust);color:#fff3df;padding:15px 22px;letter-spacing:1.4px;font-size:13px}
+.hint summary::-webkit-details-marker{display:none}
+.hint summary:hover{background:#702517}
+.hint summary::after{content:'+';margin-left:12px;font-size:20px;line-height:1}
+.hint[open] summary::after{content:'−'}
+.hint div{padding:14px 18px;border-left:3px solid var(--rust);background:#efdab9}
+@media(max-width:760px){.hint summary{width:100%;justify-content:space-between}.hint{font-size:17px}aside .card{margin:8px 0;padding:12px}.mission{margin-top:15px}}
+header nav,.strip,.filters{display:flex;gap:7px;flex-wrap:wrap}
+header nav button{padding:10px 13px}
+#mt{flex:1}
+dialog .row{position:sticky;top:-24px;background:var(--paper);padding:10px 0;z-index:2}
+dialog p,dialog li{font-size:17px}
+dialog h3,.subhead{font:800 13px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1px;color:var(--rust);margin:20px 0 6px}
+dialog ul{padding-left:21px;margin:5px 0 12px}
+#view .console{margin-top:0;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3%}
+.console aside{padding-left:7%}
+.console p{font-size:17px}
+.console .card{font-size:14px}
+.strip{justify-content:space-between;align-items:center;border-block:1px solid;padding:10px 0;margin-bottom:14px}
+.strip i{display:inline-block;width:29px;height:10px;border:1px solid var(--teal);margin-left:4px}
+.strip .fuel{background:var(--teal)}
+.filters button,.filters select,.switch{font:800 12px var(--sans);letter-spacing:.3px;padding:8px;flex:1;color:var(--ink);border:1px solid;background:transparent;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--teal);color:#fff5df}
+.filters button:hover{box-shadow:inset 0 0 0 2px}
+.filters select{flex:auto;font-size:16px;width:100%}
+.map{position:relative;height:clamp(300px,28vw,380px);background:radial-gradient(ellipse at -15% 105%,#a36b42,#30494a 23%,#13292e 70%);margin:10px 0 6px;isolation:isolate;overflow:hidden}
+.map svg{position:absolute;width:100%;height:100%;pointer-events:none}
+.map button{position:absolute;transform:translate(-50%,-50%);width:15%;max-width:88px;font:800 12px var(--sans);padding:0;letter-spacing:.4px;color:#fff2d5;border:none;line-height:16px;display:grid;align-content:center;justify-items:center;gap:2px;text-shadow:1px 1px 2px #081415}
+.map button span{pointer-events:none}
+.map button:before{content:'';width:9px;height:9px;border:1px solid;border-radius:50%;background:#19383a;box-shadow:0 0 0 3px #123137}
+.map button.dim{color:#b1bdaf}
+.map button.dim:before{border:0;box-shadow:none;background:linear-gradient(45deg,transparent 41%,currentColor 42% 56%,transparent 57%),linear-gradient(-45deg,transparent 41%,currentColor 42% 56%,transparent 57%)}
+.map button:hover,.map button:focus-visible,.map button[aria-pressed=true]{background:#0a1c20;color:#ffd59c;outline:1px solid #f7cc8d}
+.map button[aria-pressed=true]:before{background:#ffc983;border:1px solid #fff}
+.map button.done:before{border-radius:0;background:#aec0b2;transform:rotate(45deg)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.results button{font-size:11px;letter-spacing:.5px;padding:6px 3px}
+.console .hint{margin-top:12px}
+.readout{font-family:var(--mono);border-top:1px solid #907960;padding:11px 0;line-height:1.45;font-size:16px}
+.readout b{display:block;font:800 12px var(--sans);color:var(--rust);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+#site-card:focus{outline:none}
+@media(max-width:760px){.console aside{padding:14px 0}.brand{max-width:none}header nav{width:100%}header nav button{flex:1;font-size:11px;padding:6px 3px}.map button span{display:none}.results{grid-template-columns:1fr 1fr}.filters button{min-width:43%}.console .hint summary{margin-bottom:5px}.strip{font-size:11px}.console aside .actions{margin-bottom:12px}}
+
+.ch3 svg{width:100%;display:block;margin:12px 0}
+.lens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.lens label:only-child{grid-column:1/-1}
+.lens label,#read{font:800 13px/1.4 var(--sans);text-transform:uppercase;color:var(--rust);min-width:0}
+.lens select,.lens input{display:block;width:100%;margin:4px 0 0;height:42px;accent-color:var(--rust);font:16px var(--serif);color:var(--ink)}
+.lens select{background:transparent;border:1px solid;padding:4px}
+#scope svg{touch-action:none;cursor:crosshair;user-select:none;margin-bottom:0}
+#leaf{cursor:grab}
+#read{padding:10px;background:var(--teal);color:#fff3d6}
+.ch3 .hint{margin:12px 0}
+#body details summary{cursor:pointer;font-weight:bold}
+@media(max-width:500px){.lens{gap:6px}.lens select{padding:0;font-size:14px}}
+.console .burnRecord{padding-inline:clamp(6px,2vw,18px);font-size:clamp(11px,3.4vw,15px);overflow-wrap:anywhere;line-height:1.75}
+a.brand:hover{text-decoration:underline;text-underline-offset:4px}
+a.brand:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.title .label:before{content:'';display:inline-block;width:1.7em;height:.28em;vertical-align:middle;background:var(--orange);margin-right:.7em}
+.card strong,.card b,#read{font:500 1em/1.5 var(--mono)}
+#read{font-size:13px}
+svg text{font-family:var(--mono)}
+.card,.readout,button,.label{overflow-wrap:anywhere}
+@media(max-width:980px){.map button span{font-size:10px;letter-spacing:.2px}}
+</style></head>
+<body><header><a class="brand" href="/"><span class="logo"></span>The Architecture of Certainty</a><nav><button id="evidence">Review evidence</button><button id="log">Field notes · 0</button></nav></header>
+<main><div class="title"><div class="label" id="chapter">Argosy &nbsp; / &nbsp; Mission 01 &nbsp; · &nbsp; The fabrication yard</div><h1>Find Covenant</h1></div>
+<div class="scene"><svg id="sky" viewBox="0 0 1200 324" role="img" aria-label="An old industrial yard built into a tumbling asteroid, silhouetted against a pale crescent planet."></svg><span class="tag" id="tag"></span></div>
+<div id="view" tabindex="-1"></div><div role="status" id="status"></div></main>
+<footer><span id="save">Progress saved in this browser</span><button class="plain" id="reset">Restart mission</button></footer>
+<dialog id="modal" aria-labelledby="mt"><div class="row"><span class="label" id="mt"></span><button type="button" id="dismiss">Close ×</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){
+let seed=409,rand=()=>((seed=seed*16807%2147483647)/2147483647),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+let art=`<defs><linearGradient id="night" x2=".15" y2="1"><stop stop-color="#101e23"/><stop offset="1" stop-color="#446368"/></linearGradient><pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V4" stroke="#192729" stroke-width="1.6"/></pattern><clipPath id="moon"><circle cx="820" cy="220" r="210"/></clipPath></defs><path fill="url(#night)" d="M0 0H1200V324H0Z"/>`;
+art+=many(560,()=>`<circle fill="#fff0cf" cx="${rand()*1200}" cy="${rand()*324}" r="${rand()**4*1.2+.18}"/>`);
+art+=`<g clip-path="url(#moon)"><circle cx="820" cy="220" r="210" fill="#f6dfb8"/><g fill="none" transform="rotate(-18 820 220)">${many(155,()=>`<path stroke="#a26745" opacity=".42" stroke-width="${rand()**5*7+.4}" d="M580 ${rand()*390}q235 40 470 -2"/>`)}</g><circle cx="890" cy="257" r="218" fill="#223537"/><circle cx="890" cy="257" r="218" fill="url(#h)"/></g>`;
+function stone(x,y,k){let pts=Array.from({length:32},(_,i)=>{let a=i*Math.PI/16,r= .82+rand()*.25;return [Math.cos(a)*r*215,Math.sin(a)*r*82]});return `<g transform="translate(${x} ${y}) scale(${k}) rotate(-7)" stroke="#101a1a" stroke-width="1"><polygon fill="#182425" points="${pts.join(' ')}"/>${many(32,i=>{let p=pts[i],q=pts[(i+1)%32],b=[p[0]*.55,p[1]*.45+rand()*22];return `<path d="M${p}L${q} ${b}Z" fill="${i>15&&i<26?['#ac9578','#dcc6a1','#847760'][i%3]:'#385052'}"/><path d="M${p}L${q} ${b}Z" fill="url(#h)"/>`})}</g>`}
+art+=stone(80,196,.31)+stone(1030,130,.15)+stone(1150,290,.55)+stone(282,64,.085)+stone(525,304,1.76);
+function girder(x,y,w,n){return `<g transform="translate(${x} ${y})" stroke="#121c1c" stroke-width="3" fill="none"><path d="M0 0H${w}M0 14H${w}"/>${many(n,i=>`<path d="M${i*w/n} 14l${w/n/2} -14 ${w/n/2} 14"/>`)}</g>`}
+art+=girder(293,145,460,23)+girder(516,112,302,16);
+for(let [x,y,w] of [[365,126,31],[462,99,25],[536,64,30],[640,126,44],[723,152,19],[410,167,23],[586,134,35]]){
+art+=`<g transform="translate(${x} ${y})" stroke="#141e1d" stroke-width="2"><path d="M-9 142V-8H${w+5}V136M0 0l-46 124M${w} 0l50 107" fill="none"/><path stroke="#efd7ae" stroke-width=".8" d="M-8 -8V129"/><rect width="${w}" height="115" fill="#1c2d2d"/><rect width="${w*.35}" height="115" fill="#dfcba1"/>${many(8,i=>`<path d="M-5 ${i*14}h${w+10}l-${w+10} 14" fill="none"/>`)}<path d="M7 0v-26M13 0v-18" /><circle cx="7" cy="-26" r="2.4" fill="#eb7041" stroke="none"/></g>`}
+art+=`<path d="M311 145Q409 240 543 66Q646 170 818 112v66m-5 -66v70M542 64Q376 236 296 145" stroke="#111c1f" fill="none" stroke-width="1.5"/>`;
+art+=many(30,()=>{let x=310+rand()*410,y=184+rand()*48,w=12+rand()*60;return `<g transform="translate(${x} ${y})" stroke="#131d1c"><rect width="${w}" height="36" fill="#293e3e"/><rect width="${w}" height="5" fill="#ccb593"/><rect width="7" height="36" fill="#938573"/><path stroke="#f8ae65" stroke-width="3" stroke-dasharray="3 4" d="M10 12h${w*.55}"/></g>`})
+art+=stone(425,346,1.44)+stone(689,343,1.21)+stone(213,309,.24);
+$('sky').innerHTML=art}
+draw()
+</script>
+<script>
+const key='aoc-find-covenant-01', fresh=()=>({page:'brief',items:[],load:2,pin:false,miranda:false,site:9,model:0,layers:[],heard:[],visits:[]});
+let s=fresh();
+try{let r=JSON.parse(localStorage.getItem(key));if(r&&Array.isArray(r.items)&&['brief','chart','yard','carrier','ledger','route','end','injury','home','recorder','network','briefing','arrival','return2','found','bearing','glass','fix','orbit','wreck','scan','filed','waypoint','frost','trunk','unlocked','lid','volume','leaf1','leaf2','backCover','home5','onward','mathis','reporting','burnHome','contact'].includes(r.page))s={...fresh(),...r}}catch{}
+const button=(id,name)=>'<button data-do="'+id+'">'+name+'</button>';
+const actions=(...a)=>'<div class="actions">'+a.join('')+'</div>';
+const hint=t=>'<details class="hint"><summary>Consult the crew</summary><div>'+t+'</div></details>';
+const panel=(label,t)=>'<div class="label">'+label+'</div><div class="card">'+t+'</div>';
+const note='<div class="note">Release the tension on the spring before attempting to withdraw the lower pin. You will need both hands for the subsequent adjustment and I would prefer you retain the use of them.<p>The replacement valves are in the second cabinet. We have included three of each size because I have every confidence in the manufacturer’s ability to disappoint you.</p><p>If you have already replaced the circulation pump, disregard the enclosed diagram.</p><p>If you haven’t, do.</p><p>Niko</p></div>';
+const table='<table><caption>Dispatch copy · matched repair sets</caption><thead><tr><th>Part</th><th>Made</th><th>Issued</th></tr></thead><tbody>'+[['Intake valves',168,166],['Regulators',84,83],['Couplings',252,249],['Actuators',336,332]].map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const files={photo:['Survey photographs','<p>Two different installations. The same hand-built spring housing on each. The second survey includes a photograph of the carrier with its lower pin removed.</p><p>In the reflection on the casing, a white witness mark on the collar lines up with the zero on the frame.</p>'],paper:['Folded packing slip',note+'<p>“How thoughtful,” Miranda said. “Franny Bell would have appreciated one of those.”</p>'],log:['Fabrication ledger',table],trace:['Collection instructions','<p>Stores transferred to the outer loading arm. Leave the tender berth clear. They’ll need to come alongside before they can take on water.</p>']};
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('save').textContent='Temporary session · storage unavailable'}$('log').textContent='Field notes · '+s.items.length}
+$("dismiss").onclick=()=>$("modal").close();
+function dialog(title,html){$('mt').textContent=title;$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal()}
+function collect(id){if(!s.items.includes(id))s.items.push(id);save()}
+function show(id){collect(id);dialog(...files[id])}
+// Fictional register. Traffic evidence is deliberately absent. The profiles
+// below model the feasibility of a stop using pre-Split equipment records.
+const chapters=['recorder','network','briefing','arrival','return2','found'];
+const sites='Mica Bracken Relay Kettle Gull Fallow Alder Tarn Haven Chert Cairn Quay Cinder Rill Marble Sable Larch Sounding Flint Drift Tor Mere Narrows Strand Crag Iris Lode Rook Spur Shoal'.split(' ');
+const noPower=[1,4,6,8,10,13,15,17,20,24,26,30],lowYield=[2,5,11,16,19,25,29],exposed=[7,12,21,22,27];
+const difficult=[3,14,28];
+const number=n=>String(n).padStart(2,'0');
+const models=['Argosy','Modern cargo ship','Jovian freighter · 2142','Migration convoy · 2142'];
+const analysts=['Tomas','Pri','Adam','Miranda'];
+const reports=[
+ '“Thirty-seven,” Tomas says. “Although I’ve taken the liberty of eliminating seven.”<p>“On what basis?”</p><p>“Two were dismantled, four were administrative, and one was a recreational facility on a body with a rotational period of eleven minutes.”</p><p>“How’d that go?” Adam asks.</p><p>“Poorly.”</p>',
+ '“Operational at decommissioning.” Pri studies the entry. “That’s doing a considerable amount of work.”<p>“I’ve marked the ones we know lost essential equipment. If it’s just a bad pump, I’d give the people who built that carrier a fighting chance.”</p>',
+ '“You could fill our tanks at Bracken,” Adam says. “Then you could sit down and have a lovely long think about what to do with the other eighty-two ships.”<p>He marks every plant that would run down the convoy’s stores faster than it could replenish them.</p>',
+ '“I’ve pulled the relay schedules for 2142, Commander. Some of these sites were under continuous observation. Others had gaps of a few days at a time.”<p>“How long do we need?”</p><p>“For the transfers alone? Two days. I’ve marked everything with less cover than that.”</p>'
+];
+const discussion='<p>“Commander, why did they leave the parts?”</p><p>Tomas has the dispatch copy open again.</p><p>“They manufactured eighty-four sets. Eighty-three went out the door. Somebody carried the last one all the way out to a tender berth.”</p><p>“Someone didn’t collect their order,” Adam offers.</p><p>“Precisely. What do you suppose they expected that person to do when they arrived?”</p><p>Miranda turns slightly in her chair. “Catch up.”</p><p>“I’ve been looking for somewhere to provision eighty-three ships,” Tomas says. “I wonder whether we ought to be looking for somewhere to keep an eye out for the eighty-fourth.”</p><p>You run the slowest ship through the approach again. “Give her a week for repairs at the yard and she gets here nine days behind you. Where do you sit for nine days and still see her coming?”</p>';
+const archive={
+ roll:['Tender recorder · service plate','<p>Local service only. Yard to outer arm, return empty. The last line gives a berth number and no departure time.</p><p>Pri found the maker’s plate underneath the recorder. Jovian Works, Series IV. The same crews fitted these terminals throughout the outbound corridor.</p>'],
+ register:['Central · historical query','<p>Thirty-seven Series IV installations commissioned along the migration corridor before the Split. Thirty retained for survey. Closure reports and engineering schedules available. No subsequent traffic records.</p>'],
+ minutes:['Bridge discussion · the outstanding order',discussion],
+ exhibit:['Haven · shift register','<p>Lift crew, night shift. The first twelve names are etched into the metal. One more has been scratched in underneath, followed by a tiny sketch of the station dog.</p>'],
+ watch:['Sounding · observation log','<div class="note">The pump is shut down. Leave the glass on the inbound approach.<p>If you see them, wake me. I don’t care whose watch it is.</p></div><p>On the reverse, someone has traced three stars and pricked a hole through the paper between them.</p>']
+};
+Object.assign(files,archive);
+function entry(n){
+ const dead=noPower.includes(n),small=lowYield.includes(n),seen=exposed.includes(n),hard=difficult.includes(n);
+ const gap=seen?0:n===9?3:n===23?14:n===18?21:5+n%9;
+ const sight=n===23?'The approach from the yard passes behind the primary. No inbound sightline.':n===18?'Clear view back along the inbound corridor throughout the drift.':n%2?'Clear inbound sightline.':'Intermittent inbound sightline.';
+ const facility=small?'Tender well':['Ice refinery','Water works','Transfer plant'][n%3];
+ const reasons=['Independent starter and field-service pumps. Standard Series IV fittings.','At least two days of transfers. Enough output to supply a convoy.','Outside continuous relay cover.'];
+ if(dead)reasons[0]=['Startup bus removed at closure. No local power feed.','Control bank returned to the shipyard. Replacement requires a factory rig.','Intake gantry dismantled for scrap. No portable substitute.'][n%3];
+ if(small)reasons[1]='Single tender pump. Daily output below the fleet’s daily consumption.';
+ if(seen)reasons[2]='On a continuously monitored relay circuit in 2142.';
+ const burn=[2+n%4,4+n%5,hard?11+n%5:4+n%4,hard?14+n%4:({9:5,18:7,23:4}[n]||5+n%4)][s.model];
+ const flight=hard?['Reverse approach. Heavy braking against orbital motion.','Close double pass around the primary.','Tight turn through the debris lane.'][difficult.indexOf(n)]:n===18?'Long, shallow transfer with a trailing drift.':n===23?'Direct transfer into the lee of the primary.':'Low relative velocity. Open approach.';
+ return {n,name:sites[n-1],facility,year:2081+(n*7)%23,closed:2112+(n*3)%24,gap,sight,burn,flight,reasons,flags:[false,dead,small,seen],clear:!(s.layers.includes(1)&&dead||s.layers.includes(2)&&small||s.layers.includes(3)&&seen)}
+}
+function evidence(){
+ let facts=[],ideas=[],questions=[];
+ if(s.items.includes('photo'))facts.push('Two older surveys show the same hand-built carrier.');
+ if(s.items.includes('paper'))facts.push('Niko left instructions to release the spring before drawing the pin.');
+ if(s.items.includes('log'))facts.push('The yard made 84 identical repair sets. It issued 83.');
+ if(s.items.includes('trace'))facts.push('Someone moved the balance to the outer arm and left the tender berth clear.');
+ if(s.atBerth){facts.push('One set was still sealed beside the water coupling. The berth had a docking assignment.');ideas.push('One vessel may have fallen behind.');}
+ if(s.items.includes('roll'))facts.push('The tender ran only between the yard and the outer arm. Its equipment identifies a family of Jovian installations.');
+ if(s.items.includes('register')){facts.push('Central has the original industrial specifications. Later use is unknown.');questions.push('Which plants could restart, sustain the fleet and stay out of sight?','Could the slowest loaded ship make the approach within eight hours of burn time?');}
+ if(s.items.includes('minutes')){ideas.push('A week of repairs could put the slowest ship nine days behind. A watch crew could have stayed behind after the fleet moved on.');questions.push('Who could see a late ship coming and still remain hidden from Geneva for an extended stay?');}
+ for(let n of s.visits)facts.push(sites[n-1]+' — '+(n===18?'A watch was kept after pumping stopped.':outcome(n).fact));
+ if(s.items.includes('watch')){ideas.push('Someone kept watch for another ship after provisioning.');questions=['What were the three stars on the back of the watch log for?']}
+ thirdEvidence(facts,ideas,questions);
+ const list=(name,arr)=>arr.length?'<h3>'+name+'</h3><ul>'+arr.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+ dialog('Review evidence',list('Established',facts)+list('Working hypotheses',ideas)+list('Open questions',questions)||'<p>No evidence collected yet. Survey findings will appear here.</p>')
+}
+function outcome(n){
+ if(n===9)return {title:'The night shift',fact:'Original construction records. The transfer seals predate the Split.',text:'Tomas goes very quiet when he sees the little brass plates. Every crew that worked on the first orbital lift signed one. The official history lists only the contractors.<p>“I can give you the names of the people who built it,” he says.</p><p>Miranda dates the seals on the transfer lines. Nobody opened them during the migration.</p>'};
+ if(n===23)return {title:'The blind side',fact:'A sheltered harbor with no view of late arrivals.',text:'Adam fills a flask at a working tap. “Best water we’ve had in six months.”<p>You spend the next watch trying to get a fix on the yard. Every bearing puts several thousand kilometers of rock in the way.</p><p>Nothing in the pump records survives past closure.</p>'};
+ let e=entry(n);
+ const reason=e.flags.findIndex(Boolean);
+ const fact=reason>0?e.reasons[reason-1]:'The convoy could not make the approach on its fuel allowance.';
+ return {title:e.name,fact,text:'You find the old plant exactly where the survey chart put it. '+fact+'<p>Miranda checks the last entry against the closure report. The dates agree to the minute.</p><p>“Nothing here to put them aboard, Commander.”</p>'}
+}
+const budget=()=>2-s.visits.length;
+const fuel=()=>'<div class="strip label"><span>Survey burns left · '+budget()+' / 2 '+[0,1].map(i=>'<i class="'+(i<budget()?'fuel':'')+'"></i>').join('')+'</span><span>Return reserve sealed</span></div>';
+function plot(){
+ const all=sites.map((_,i)=>entry(i+1)),clear=all.filter(e=>e.clear);
+ const spot=n=>[9+((n-1)%6)*16+Math.sin(n*2)*1.4,10+Math.floor((n-1)/6)*20+Math.cos(n*5)*2];
+ const [x,y]=spot(s.site);
+ const sky='<svg aria-hidden="true" viewBox="0 0 600 320" preserveAspectRatio="none">'+Array.from({length:210},(_,i)=>'<circle cx="'+(i*73%601)+'" cy="'+(i*i*5%317)+'" r="'+(.2+i%6/8)+'" fill="#ffebbc" opacity=".6"/>').join('')+
+ '<g fill="none" stroke="#b3cabc" stroke-opacity=".3">'+Array.from({length:10},(_,i)=>'<ellipse cx="-80" cy="365" rx="'+(120+76*i)+'" ry="'+(65+47*i)+'"/>').join('')+'</g><path fill="none" stroke="#f2bc77" stroke-dasharray="6 4" stroke-width="2" d="M0 320 Q'+(x*3+15*s.model)+' '+(y*1.5+42*s.model)+' '+x*6+' '+y*3.2+'"/></svg>';
+ const dots=all.map(e=>{const [u,v]=spot(e.n);return '<button data-do="loc'+e.n+'" style="left:'+u+'%;top:'+v+'%" aria-label="'+number(e.n)+' '+e.name+(e.clear?'':' flagged')+'" aria-pressed="'+(s.site===e.n)+'" class="'+(s.visits.includes(e.n)?'done':e.clear?'':'dim')+'">'+number(e.n)+'<span>'+e.name+'</span></button>'}).join('');
+ return '<div class="label">Departure sector · 2142 reconstruction</div><div class="map">'+sky+dots+'</div><div class="small">○ Open &nbsp; × Flagged &nbsp; ◆ Visited · Schematic</div><div class="subhead">Crew overlays · '+clear.length+' unflagged</div><div class="filters">'+analysts.map((name,i)=>i===0?'<button data-do="history">Tomas ↗</button>':'<button data-do="team'+i+'" aria-pressed="'+s.layers.includes(i)+'">'+name+' '+(s.layers.includes(i)?'✓':'+')+'</button>').join('')+'</div><p class="small line">Tomas’s shortlist includes all 30 sites. Select another crew member to apply or remove their assessment. Every site remains accessible.</p><label class="subhead" style="display:block" for="model">Flight model · simulated burn hours</label><div class="filters"><select id="model">'+models.map((m,i)=>'<option value="'+i+'" '+(s.model===i?'selected':'')+'>'+m+'</option>').join('')+'</select></div><p class="small line">The convoy could spare eight hours of engine time per ship for a detour. The slowest hull sets the limit.</p><div class="results">'+clear.map(e=>'<button data-do="loc'+e.n+'" aria-pressed="'+(e.n===s.site)+'">'+number(e.n)+' '+e.name+' · '+e.burn+'h</button>').join('')+'</div>'
+}
+function card(){
+ let e=entry(s.site);
+ return '<div id="site-card" tabindex="-1"><div class="label">Central / works register</div><h2>'+number(e.n)+' · '+e.name+'</h2><div class="card">'+e.facility+' · Series IV<br>Jovian Works · '+e.year+'–'+e.closed+'<br>Decommissioned before the Split'+(e.n===9?'<strong>Central recommends survey · high historical value</strong>':'')+'</div>'+
+ e.reasons.map((r,i)=>s.layers.includes(i+1)?'<div class="readout"><b>'+analysts[i+1]+(e.flags[i+1]?' · Flagged':'')+'</b>'+r+'</div>':'').join('')+
+ '<div class="readout"><b>'+models[s.model]+' · '+e.burn+' h burn</b>'+e.flight+'</div><div class="readout"><b>Historical relay gap · '+e.gap+' days</b>'+e.sight+'</div></div>'
+}
+const crewHelp='“I can run the approach for any hull we have on file,” Pri says. “The one I’ve got loaded is ours.”';
+function second(p){
+ let t,a,b,c,h='';
+ const home=button('recall','Return to Luna'),chart=button('network','Open chart');
+ const n=s.visits.at(-1);
+ if(p==='recorder'){
+  collect('roll');t='A hundred and six trips';
+  a='<p>“Where did it go?”</p><p>“The outer arm,” Pri says.</p><p>“And before that?”</p><p>“Here. Commander, I can give you a fairly comprehensive history of a trip of six hundred meters.”</p><p>Tomas leans over her shoulder. “Could you turn it over?”</p><p>On the underside of the recorder, beneath a strip of perished insulation, is a small brass plate.</p><div class="note">Jovian Works &nbsp; · &nbsp; Series IV<br>Auxiliary tender terminal</div>';
+  b=panel('Recorder / local memory','106 trips · 2 berths<br>Outbound routes · none')+'<p>“Two diversions,” Miranda says. “After that, Commander, we’re going home.”</p>';
+  c=actions(button('query','Query Central · similar installations'),button('roll','Read recorder notes'),home);
+  h=hint('“The same crews built most of the outer works,” Tomas says. “If you had to bring a dead plant back into service, wouldn’t you choose one you’d built yourself?”')
+ }else if(p==='network'){
+  t='Thirty possibilities';a=plot();b=card();
+  c=actions(s.visits.includes(s.site)?button('arrival','Review survey'):button('plan','Plot diversion · '+sites[s.site-1]),button('compare','Compare sites'),button('maptop','Back to chart'),home);
+  h=hint(crewHelp+'<p>“Haven is the best prospect for recovering early industrial records,” Tomas adds. “That’s what I asked Central to look for.”</p>')
+ }else if(p==='briefing'){
+  collect('minutes');t='The missing ship';a=discussion;
+  b=panel('Bridge / course held','No propellant spent.<br>Discussion added to Review Evidence.');c=actions(button('network','Review the chart'),button('confirmPlan','Plot '+sites[s.site-1]),home)
+ }else if(p==='arrival'){
+  let r=outcome(n);t=r.title;a='<p>'+r.text+'</p>';b=panel('Survey / '+sites[n-1],r.fact);
+  c=actions(...(budget()?[chart]:[]),...(n===9?[button('exhibit','View shift register')]:[]),home);
+  if(!budget())a+='<p>“That’s the last of our discretionary propellant, Commander.” Miranda has already plotted the return burn.</p>';
+ }else if(p==='found'){
+  t='The next watch';a='<p>On the far side of Sounding’s pump room, someone has bolted a galley chair to the deck beneath an optical sight. The seat has been patched twice.</p><p>“There’s nothing out there,” Adam says.</p><p>You lean into the eyepiece. At this magnification the fabrication yard is a bright fleck against the rock. A ship coming out of its shadow would be lit from the side.</p><p>“There would have been.”</p>'+files.watch[1];
+  b=panel('Chapter two / complete','Sounding · observation post<br>Field notes updated<strong>Next lead · Three stars</strong>');c=actions(button('bearing','Examine the three stars'),button('watch','Inspect watch log'),button('evidence','Review evidence'),button('retry','Replay chapter two'));
+  h=hint('“Somebody mended the chair,” Tomas says. He runs a finger down one of the seams. “I wonder how long they sat here.”')
+ }else{
+  const medal=s.visits.includes(9);t=medal?'A commendation':'The return burn';
+  a=medal?'<p>The museum on Luna asks Tomas to deliver the opening address. He speaks for forty minutes about the men and women who built the lift. He has found a photograph of the dog.</p><p>Fleet sends you a commendation.</p><p>The eighty-fourth repair kit is still at the yard.</p>':'<p>Miranda calls the burn. The yard falls away behind you.</p><p>When you get back to Luna, the dispatch copy is still on your slate. Somebody has penciled a question beside the last line.</p><div class="note">Did they ever come for it?</div>';
+  b=panel('Luna / mission closed',(medal?'Construction records recovered':'Survey filed')+'<strong>Migration route unresolved</strong>');c=actions(button('retry','Replay chapter two'),button('evidence','Review evidence'))
+ }
+ return fuel()+'<div class="grid console"><section><h2>'+t+'</h2>'+(p==='network'?h+a:a+h)+'</section><aside>'+b+'<div class="label mission">Mission choices</div>'+c+'</aside></div>'
+}
+function plan(){
+ if(!budget()||s.visits.includes(s.site))return;
+ if(!s.items.includes('minutes')){s.page='briefing';return render()}
+ dialog('Confirm diversion','<h2>'+sites[s.site-1]+'</h2><p>This spends one of your '+budget()+' remaining survey burns. The return reserve stays sealed.</p>'+actions(button('burn','Execute burn'),button('cancel','Cancel')))
+}
+function restartSector(){
+ s.items=s.items.filter(k=>!Object.hasOwn(archive,k));
+ Object.assign(s,{site:9,model:0,layers:[],heard:[],visits:[],page:'recorder'});
+ render()
+}
+$('evidence').onclick=evidence;
+document.addEventListener('change',e=>{
+ if(e.target.id==='model'){
+  s.model=Number(e.target.value);render(false);$('model').focus({preventScroll:true})
+ }
+});
+function sectorClick(id){
+ if(id==='evidence'){evidence();return true}
+ if(id==='cancel'){$('modal').close();return true}
+ if(id==='query'){
+  collect('register');s.layers=[0];s.heard=[0];s.page='network';render();dialog('Tomas Saye / historical search','<p>'+reports[0]+'</p><p>Select a site to inspect it. Reading and comparing records costs no propellant.</p>');return true
+ }
+ if(/^team[0-3]$/.test(id)){
+  let i=+id.slice(4),on=!s.layers.includes(i);
+  s.layers=on?[...s.layers,i]:s.layers.filter(k=>k!==i);
+  if(!s.heard.includes(i))s.heard.push(i);
+  render(false);document.querySelector('[data-do="'+id+'"]').focus({preventScroll:true});
+  if(on)dialog(analysts[i]+' / assessment',reports[i]+(s.heard.length===4&&!s.items.includes('minutes')?actions(button('listen','Hear Tomas’s follow-up')):''));
+  return true
+ }
+ if(id==='history'){dialog('Tomas / historical search',reports[0]);return true}
+ if(id==='listen'){$('modal').close();s.page='briefing';render();return true}
+ if(id.startsWith('loc')){
+  s.site=+id.slice(3);$('modal').close();render(false);
+  $('site-card').focus({preventScroll:true});
+  if(innerWidth<=760)$('site-card').scrollIntoView({block:'start'});
+  else $('view').scrollIntoView({block:'nearest'});
+  return true
+ }
+ if(id==='compare'){
+  dialog('Compare / '+models[s.model],'<p class="small">All unflagged sites under active overlays. Select a station to inspect it.</p>'+sites.map((_,i)=>entry(i+1)).filter(e=>e.clear).map(e=>'<div class="readout">'+button('loc'+e.n,e.name)+' '+e.burn+'h burn · '+e.gap+'d cover<br>'+e.sight+'</div>').join(''));return true
+ }
+ if(id==='maptop'){$('view').scrollIntoView();$('view').focus({preventScroll:true});return true}
+ if(id==='plan'||id==='confirmPlan'){plan();return true}
+ if(id==='burn'){
+  $('modal').close();
+  if(!budget()||s.visits.includes(s.site))return true;
+  s.visits.push(s.site);if(s.site===9)collect('exhibit');
+  if(s.site===18)collect('watch');
+  s.page=s.site===18?'found':'arrival';render();return true
+ }
+ if(id==='recall'){dialog('Return to Luna','<p>Close the survey and leave the migration trail?</p>'+actions(button('return2','Set course for Luna'),button('cancel','Stay on survey')));return true}
+ if(id==='return2')$('modal').close();
+ if(id==='retry'){restartSector();return true}
+ return false
+}
+
+const third=['bearing','glass','fix','orbit','wreck','scan','filed','waypoint','frost','trunk','unlocked','lid','volume','leaf1','leaf2','backCover','home5','onward'];
+const records={
+ bearingNote:['Sounding · optical fix','Three stars frame a pinhole. No catalogued star at the indicated bearing.'],
+ targetNote:['Central · orbital reconstruction','Projected from Sounding at the time of the log entry in 2142, the bearing crosses the orbit of a decommissioned Jovian metalworks. Its present position is eleven degrees off the line.'],
+ fragments:['Hull survey','Two overlapping sections carry the same frame designation, port 16. The hull stamps differ. Both match the migration design.'],
+ cuts:['Cut surfaces','Several longerons have parallel saw cuts. The thin strips left between them are almost exactly the same width.'],
+ plates:['Pressure shell','Two patches on the station carry partial frame stamps. The cut edge on the upper patch fits a strip drifting outside.'],
+ stores:['Transfer bay','The loading seals were cut after the station closed. Empty filter cases line the bay. A dispatch pad is clipped to the wall beside the outer lock.'],
+ slip:['Final dispatch · station copy','<div class="note">OUTBOUND &nbsp; / &nbsp; FILTERS · 864<br>Transfer station · Thetis approach<br>Thetis-relative grid · km<br>X +18,420 &nbsp; Y −6,130 &nbsp; Z +940</div>'],
+ bagNote:['Open bag','A comb, a folded shirt and a single knitted sleeve. The last row of stitches is still on the needle.'],
+ boardNote:['Departure board','<div class="note">ALL PASSENGERS &nbsp; / &nbsp; BERTH 6<br>05 JUL 2144 · 03:40 UTC<br>Leave baggage in the waiting room.<br>It will be sent on separately.</div>'],
+ scuttled:['Outer berths · hull survey','Adam identified two more migration hulls beyond the outer berths. Both had been stripped of their drive assemblies. Pri found matching cuts through the pressure hulls beside the emergency vents. The ships were deliberately scuttled.'],
+ outboundNote:['Folded note · inside back cover','<div class="note">From Thetis · outbound<br>Bearing 231.60° &nbsp; Inclination −4.12°<br>Range 24.60 AU<p>Count from the centre of Thetis. Use the departure time on the board.</p></div>'],
+ volumeNote:['Personal effects · Gods and Fighting Men','<div class="note"><b>Gods and Fighting Men</b><p>Words for a fresh start.<br>The trip is hard, but think about where you’re going.</p><p>Séamus</p></div>']
+};
+Object.assign(files,records);
+function thirdEvidence(f,i,q){
+ if(!third.includes(s.page)&&!finale.includes(s.page))return;
+ q.length=0;
+ for(const k of Object.keys(records))if(s.items.includes(k))f.push(({outboundNote:'A folded note inside the back cover gives a bearing, inclination and range from Thetis.',slip:'The last filter shipment was bound for a transfer station near Thetis.',boardNote:'All passengers were directed to berth six without their bags.',volumeNote:'A copy of Gods and Fighting Men was inscribed by Séamus.'})[k]||records[k][1]);
+ if(s.items.includes('plates'))i.push('Someone may have used damaged vessels to keep the station working.');
+ if(s.items.includes('scuttled'))i.push('The migration was failing. Nobody knows how many ships could still fly.');
+ if(finale.includes(s.page)){
+  f.push('The Mathis transmitter carries a flotilla rendezvous updated eleven days ago.');
+  if(s.page==='contact')f.push('Service Tender Nine answered our hail.');else q.push('Who is maintaining the rendezvous?');
+  if(['reporting','burnHome'].includes(s.page))f.push('The survey and rendezvous data were transmitted to Geneva.');
+  return
+ }
+ if(!s.items.includes('slip'))q.push(s.items.includes('fragments')?'How much of the fleet does the debris account for?':s.items.includes('targetNote')?'Did the migration reach the metalworks?':'Where was the observer when the tracing was made, and when?');
+ else q.push(s.items.includes('outboundNote')?'Did anyone reach the position written inside the back cover?':s.items.includes('boardNote')?'Where did the passengers from berth six go?':s.items.includes('volumeNote')?'Who was the book intended for?':'Who received the filters near Thetis?')
+}
+const blankGlass=()=>({x:170,y:213,turn:0,epoch:0,origin:0});
+const paperScale=1.25;
+const marks=[[-83,-32],[61,-55],[24,66]];
+function points(g){
+ let a=g.turn*Math.PI/180,c=Math.cos(a)*paperScale,d=Math.sin(a)*paperScale;
+ return marks.map(([x,y])=>[g.x+c*x-d*y,g.y+d*x+c*y])
+}
+function stars(seed){
+ let dots='',r=()=>((seed=Math.imul(16807,seed)>>>0)/4294967296);
+ for(let j=0;j<380;j++)dots+='<circle cx="'+600*r()+'" cy="'+390*r()+'" r="'+(.3+r()*1.25)+'" opacity="'+(.25+.7*r())+'"/>';
+ return '<g fill="#fff5cc">'+dots+'</g>'
+}
+const skyStart='<svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="390" fill="#10292e"/>';
+function glassArt(){
+ return skyStart+'<g id="field"></g><g id="leaf"><path d="M-120 -92L115 -88L110 83L101 95L-117 91Z" fill="#ffdf9f" fill-opacity=".26" stroke="#f1d49a" stroke-width="2" stroke-dasharray="9 3"/><path d="M-108 -75L-105 74M-103 -75L-100 74M-88 82L89 83" stroke="#ffe0a0" fill="none"/>'+marks.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle id="ink'+i+'" r="11" stroke="#ffc16a" stroke-width="2.5" fill="none"/><path d="M-17 0h7m20 0h7M0-17v7m0 20v7" stroke="#ffc16a" stroke-width="2"/></g>').join('')+'<circle r="5" fill="#0f2124" stroke="#fff1c9" stroke-width="2"/></g></svg>'
+}
+function aim(){
+ const g=s.glass,from=g.origin===1;
+ const targets=from?points({x:395,y:185,turn:30}):[[97,73],[488,239],[352,114]];
+ let key=g.origin+'-'+g.epoch;
+ if($('field').dataset.key!==key){
+ $('field').dataset.key=key;
+ $('field').innerHTML=stars(from?77:89)+[...targets,[184,314],[553,55],[70,182],[284,46]].map(([x,y])=>'<g transform="translate('+x+' '+y+')" fill="#fffcde"><circle r="12" opacity=".11"/><circle r="5"/><path d="M-12 0H12M0-12V12" stroke="#fff"/></g>').join('')+'<text x="18" y="370" fill="#ffe8be" font-family="monospace" font-size="17">'+(from?'SOUNDING / OPTICAL SIGHT':'ARGOSY / FORWARD')+' · '+(g.epoch?'2142':'LIVE')+'</text>'
+ }
+ $('leaf').setAttribute('transform','translate('+g.x+' '+g.y+') rotate('+g.turn+') scale('+paperScale+')');
+ let hits=0;
+ points(g).forEach(([x,y],i)=>{
+ const match=[...targets,[184,314],[553,55],[70,182],[284,46]].some(([a,b])=>Math.hypot(a-x,b-y)<=12);
+ $('ink'+i).setAttribute('stroke',match?'#85ffca':'#ffc16a');if(match)hits++
+ });
+ $('read').textContent=hits===3?'3 / 3 · Bearing acquired. Read the pinhole.':hits+' / 3 tracing marks aligned';
+ $('degrees').textContent=g.turn+'°';
+ save();return hits===3
+}
+let drag=null;
+function cursorAt(e,svg){
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ return [pt.x,pt.y]
+}
+function moveLeaf(x,y){
+ s.glass.x=Math.max(0,Math.min(600,Math.round(x)));s.glass.y=Math.max(0,Math.min(390,Math.round(y)));aim()
+}
+function setupGlass(){
+ const svg=$('scope').querySelector('svg');
+ svg.onpointerdown=e=>{
+  const [x,y]=cursorAt(e,svg),g=s.glass;
+  drag=e.target.closest('#leaf')?[x-g.x,y-g.y]:[0,0];
+  drag.start=[x,y];svg.setPointerCapture(e.pointerId);moveLeaf(x-drag[0],y-drag[1])
+ };
+ svg.onpointermove=e=>{if(drag&&svg.hasPointerCapture(e.pointerId)){let [x,y]=cursorAt(e,svg);moveLeaf(x-drag[0],y-drag[1])}};
+ svg.onpointerup=e=>{if(drag){const [x,y]=cursorAt(e,svg);if(Math.hypot(x-drag.start[0],y-drag.start[1])<3)moveLeaf(x,y)}};
+ svg.onlostpointercapture=()=>drag=null;
+ $('scope').onkeydown=e=>{
+  let n=e.shiftKey?20:5,g=s.glass,d={ArrowUp:[0,-n],ArrowDown:[0,n],ArrowLeft:[-n,0],ArrowRight:[n,0]}[e.key];
+  if(d){e.preventDefault();moveLeaf(g.x+d[0],g.y+d[1])}
+ };
+ for(let k of ['origin','epoch','turn']){
+  $(k).value=s.glass[k];$(k).oninput=()=>{s.glass[k]=+$(k).value;aim()}
+ }
+ aim()
+}
+function debrisArt(){
+ let bits='';
+ for(let j=0;j<92;j++){
+ let x=(j*abc(j))%600,y=(49*j+17)%390,w=2+j%7;
+ bits+='<path transform="translate('+x+' '+y+') rotate('+j*31+') scale('+w/6+')" d="M-9 2L-3 -4H9L5 3Z" fill="#dcc79e" stroke="#091e21"/>'
+ }
+ function abc(j){return 79+j*13}
+ return skyStart+stars(55)+'<circle cx="485" cy="379" r="275" fill="#a96343"/><circle cx="527" cy="399" r="280" fill="#182c2d"/><g transform="translate(320 188) rotate(-18)" stroke="#071719" stroke-width="3" fill="#ceba91"><rect x="-184" y="-10" width="365" height="20"/>'+Array.from({length:22},(_,j)=>'<path d="M'+(j*16-180)+' -10l16 20"/>').join('')+'<rect x="-52" y="-60" width="104" height="120" rx="25"/><path d="M-52 -22H52V37H-52ZM-34 -60V60M24 -60V60" fill="#405553"/><path d="M-22 -60V-121H15V-60M-10 60V104H15V60"/><path d="M-185 -64H-128V51H-185ZM123 -48H173V61H123Z" fill="#576763"/>'+Array.from({length:11},(_,j)=>'<path d="M-185 '+(j*10-58)+'h57M123 '+(j*10-44)+'h50"/>').join('')+'</g>'+bits+'<g transform="translate(80 307) rotate(23)" fill="#bda982" stroke="#0b1a1b" stroke-width="4"><path d="M-80 -26Q0 -60 120 -35L108 9L-68 55Z"/><path d="M-67 -10Q0 -42 115 -20M-32 -35L-23 40M56 -39L61 20" fill="none"/></g></svg>'
+}
+const worked=()=>['cuts','plates','stores'].every(k=>s.items.includes(k));
+function trunkArt(p){
+ const open=p==='lid';
+ return '<svg viewBox="0 0 600 270" role="img" aria-label="'+(open?'Two folded shirts and a book between a pair of shoes':p==='trunk'?'A raised latch with an open padlock hanging from it':'The lock has been removed')+'"><rect width="600" height="270" fill="#1e393e"/><g stroke="#0c2025" stroke-width="4"><path d="M0 252L600 180M0 140L600 105M0 63L600 37M47 270L159 0M554 270L462 0"/><path d="M95 133L509 133L492 240H111Z" fill="#825739"/><path d="M95 133H509L477 68H125Z" fill="#362b25"/><path d="M150 134L161 240H185L176 134M420 134L411 240H435L446 134" fill="#6b8683"/><path d="M209 199H385M216 209H373" stroke-width="2"/>'+(open?'<path d="M125 68L110 8H492L477 68Z" fill="#9c7451"/><path d="M132 78L226 74L240 127H118ZM468 78L375 74L361 127H482Z" fill="#b1cbc6"/><path d="M238 82q-18 43 18 44l-1 -44ZM359 82q18 43 -18 44l1 -44Z" fill="#674027"/><path d="M266 79H328L334 119H264Z" fill="#a87a38"/><path d="M272 84H323L326 110H270Z" fill="#284a43"/>':'<path d="M95 133H509L477 68H125Z" fill="#a88054"/><path d="M94 133H509V154H94Z" fill="#b28b62"/><path d="M150 132L175 68H195L176 132ZM420 132L404 68H424L446 132Z" fill="#708987"/><path d="M287 132L283 94H317L313 132Z" fill="#b8bb9a"/><ellipse cx="300" cy="163" rx="12" ry="8" fill="#ac9562"/>')+(p==='trunk'?'<g transform="rotate(-19 300 164)"><path d="M310 195V172Q310 155 295 164" stroke="#e2d2a6" stroke-width="6" fill="none"/><rect x="279" y="192" width="44" height="34" fill="#cf974d"/><circle cx="301" cy="205" r="3"/></g>':'')+'</g></svg>'
+}
+function frozenRoom(){
+ let ice='';
+ for(let j=0;j<86;j++){
+  let x=j*179%600,y=12+(j*29%38),h=5+(j*73%35);
+  ice+='<path d="M'+x+' '+y+'l6 '+h+' 5 -'+h+'Z" fill="#bad6cf" opacity=".45"/>'
+ }
+ return '<svg viewBox="0 0 600 270" role="img" aria-label="Frost hangs over two rows of empty benches. An abandoned bag and a small trunk sit at the end of a bench."><defs><radialGradient id="lamp" cx=".73" cy=".63" r=".74"><stop stop-color="#adc9c3"/><stop offset="1" stop-color="#1b373d"/></radialGradient></defs><path fill="url(#lamp)" d="M0 0H600V270H0Z"/><g stroke="#10262d" stroke-width="3" fill="none"><path d="M0 0L202 78H388L600 0M202 78V181L30 270M388 78V181L570 270M202 181H388M175 270L244 181M420 270L351 181M0 41L201 93M600 41L389 93M0 101L201 119M600 101L389 119"/><path d="M260 180V119L271 105H315L330 119V180Z" fill="#294950"/><path d="M295 106V180M270 143H320"/><path d="M80 0L229 78M515 0L363 78M0 15H600M105 40H483" stroke-width="8"/><path d="M0 149L219 151V170L0 202ZM600 149L370 151V170L600 202Z" fill="#263e40"/><path d="M0 151L209 144L219 151L0 171ZM600 151L382 144L370 151L600 171Z" fill="#bad3c8"/><path d="M68 191V245M165 176V209M533 191V245M434 176V207" stroke-width="11"/><path d="M394 177Q493 243 567 195M408 177Q503 245 587 195M421 180Q495 211 515 188"/><path d="M506 162Q493 113 533 139L545 158" stroke-width="6"/><path d="M505 156L553 166L536 212L487 202Z" fill="#a9764a"/><path d="M500 174L544 185M54 103L61 171L64 185M98 108L102 138M143 114L146 149M175 119L180 162" stroke-width="6"/><path d="M336 177L400 177L414 189V222H327V189Z" fill="#815139"/><path d="M327 190H414M345 178L340 190V222M389 178L397 190V222" stroke="#263b40" stroke-width="5"/><rect x="367" y="193" width="7" height="8" fill="#dfb660" stroke-width="1"/></g>'+ice+'</svg>'
+}
+function showThird(p){
+ let t,a,b,c,h='';
+ const back=button('glass','Adjust the tracing'),ret=button('conclude','Record the loss of the migration'),repeat=button('repeat4','Replay chapter four');
+ if(p==='bearing'){
+ t='Three stars';
+ a='<p>You hold the watch log up to the light. A little disc of sunlight moves across the back of your glove.</p>'+files.watch[1]+'<p>“What do you make of those, Commander?”</p><p>“Let’s see how many of them there are.”</p>';
+ b=panel('Central / stellar identification','1,847 possible matches within the limits of the drawing.<strong>Observer position and field of view required.</strong>');
+ h='“Why put a hole in it?” Adam asks.<p>“Perhaps they pinned it to something,” Miranda says.</p><p>Pri takes the paper from you and holds it against the face of the sight. It fits inside the rim.</p>';
+ c=actions(button('glass','Reconstruct the sky'),button('watch','Inspect the watch log'),button('evidence','Review evidence'))
+ }else if(p==='glass'){
+ t='The optical sight';
+ a='<div class="lens"><label>View from<select id="origin"><option value="0">Argosy · forward</option><option value="1">Sounding · sight</option></select></label><label>Chart date<select id="epoch"><option value="0">Present day</option><option value="1">2142 · log entry</option></select></label></div><div id="scope" tabindex="0" role="group" aria-label="Star tracing. Arrow keys move paper. Hold Shift for larger steps.">'+glassArt()+'</div><div id="read" role="status"></div><div class="lens"><label>Turn · <output id="degrees"></output><input id="turn" type="range" min="-180" max="180" step="15"></label></div>';
+ b=panel('Sight / registration','Drag the paper or tap to place its pinhole. Fit the three ink rings over bright stars. Turn the paper with the slider.<br><br>Keyboard · focus the sky and use arrow keys. Shift moves faster.');
+ h='“That sight hasn’t moved in two hundred years,” Pri says. “I can give you the original field of view.”<p>“And the date?”</p><p>Tomas turns the page over. “We have it to the minute.”</p>'+actions(button('assist','Ask Pri for a closer look'));
+ c=actions(button('measure','Read the pinhole'),button('watch','Inspect watch log'),button('resetGlass','Reset the tracing'))
+ }else if(p==='fix'){
+ t='Empty sky';
+ a='<p>You lift the paper off the glass. Pri leaves a small circle on the display where the pinhole was.</p><p>“There’s nothing there,” Adam says.</p><p>“You’re looking for a star,” Tomas says.</p><p>“I’m looking for anything.”</p><p>“Well, presumably they weren’t going to a star.”</p>';
+ b=panel('Sight / bearing acquired','Sounding · '+(s.glass.epoch?'2142':'present day')+'<strong>No stellar object on bearing.</strong>');
+ h='“Do you want the works register again?” Tomas asks.<p>“Can you get me the orbital elements?”</p><p>“Commander, I can get you the maintenance schedule for the lavatories.”</p>';
+ c=actions(button('project','Project installations on chart'),back,button('evidence','Review evidence'))
+ }else if(p==='orbit'){
+ t='Eleven degrees';
+ a='<p>Pri runs the reconstruction forward. A small amber square walks away from the circle, following a long, shallow arc.</p><p>“Stop there.”</p><p>It’s eleven degrees out by the time you reach the present day.</p><p>“That’s where we’re going.”</p>';
+ b=panel('Chapter three / complete',records.targetNote[1]+'<strong>Intercept calculated for present orbit.</strong>');
+ c=actions(button('wreck','Set course for the metalworks'),button('targetNote','Read orbital solution'),button('repeat3','Replay chapter three'))
+ }else if(p==='wreck'){
+ t='The debris field';
+ a=debrisArt()+'<p>The first piece of debris passes beneath <i>Argosy</i> before Pri finishes her approach assessment. The second is considerably larger.</p><p>By the time you reach the installation, there are hundreds.</p>';
+ b=panel('Approach / metalworks','Relative velocity matched.<br>Holding outside the debris field.');
+ h='“That’s a piece of pressure hull,” Adam says.<p>“How much of one?”</p><p>“Enough that I’d very much like to know where the rest of it is.”</p>';
+ c=actions(button('scan','Scan the debris'),button('targetNote','Check the intercept'))
+ }else if(p==='scan'){
+ collect('fragments');t='Port sixteen';
+ a='<p>“Did we find our missing ship?”</p><p>Adam brings up two sections of hull. “That’s port sixteen. So’s that one.”</p><p>“Could be a spare.”</p><p>“Could be. Except they’ve both had a bulkhead welded to them. I’d say we’ve got pieces of at least two ships out there.”</p><p>Miranda watches another section drift across the display.</p><p>“Well. That settles it, then. This is where the migration ended.”</p><p>She turns to you. “Record the findings, Commander. Let’s go home.”</p>';
+ b=panel('Central / materials assessment','Hull alloy, frame spacing and fasteners match the migration design.<strong>Multiple hulls represented.</strong>');
+ h=worked()?'“Suppose you had three ships and enough parts to keep two of them going,” Tomas says. “Which would you take apart first?”<p>“Whichever one you were on,” Adam says.</p>':'“How many ships can you account for?” you ask.<p>“Give me a few weeks,” Adam says. “I might get you as far as three.”</p>';
+ const checks=[['cuts','Survey the debris distribution'],['plates','Inspect the station exterior'],['stores','Examine the transfer bay']];
+ c=actions(ret,...checks.map(([k,label])=>button('study'+k,label+(s.items.includes(k)?' · logged':''))),...(worked()?[button('waypoint','Read the dispatch pad')]:[]));
+ for(let [k] of checks)if(s.items.includes(k))a+='<div class="readout"><b>'+records[k][0]+'</b>'+records[k][1]+'</div>';
+ if(worked())a+='<p>“Adam, those filter cases. Were they coming in or going out?”</p><p>“There’s a dispatch pad by the lock. Want me to get it?”</p>'
+ }else if(p==='filed'){
+ t='Final disposition';
+ a='<p>On Luna, they put the two sections of hull side by side in the migration gallery.</p><p>There’s a dedication ceremony. A woman whose family kept a place at the table for a great-aunt she never met asks if you’ll stand beside her for a photograph.</p><p>You do.</p>';
+ b=panel('Fleet / survey accepted','Migration presumed lost at the metalworks.<strong>Search closed.</strong>');
+ c=actions(button('scan','Reconsider at the metalworks'),repeat)
+ }else if(p==='waypoint'){
+ collect('slip');t='Station copy';
+ a='<p>You ease the cover up. Someone tore off the white sheet and took half the yellow one with it.</p><p>“Filters,” you say. “Six gross.”</p><p>“You’re missing a page,” Tomas says.</p><p>He separates the yellow sheet from the pink one underneath.</p>'+records.slip[1]+'<p>“That’s awfully close to Thetis,” Pri says.</p><p>Miranda looks back at the pieces of hull on the display. “How many got away?”</p><p>“I don’t know.”</p>';
+ b=panel('Chapter four / complete','Metalworks · final dispatch<strong>Transfer station near Thetis</strong>');
+ c=actions(button('frost','Set course for the transfer station'),button('slip','Inspect the coordinates'),button('evidence','Review evidence'),button('repeat4','Replay chapter four'))
+ }else if(p==='frost'){
+ t='Personal effects';
+ a=frozenRoom()+'<p>The inner door opens six centimeters and stops. Adam gets a pry bar into the gap. A little shower of ice comes off the frame.</p><p>Beyond it, your lamp picks out two rows of benches. Every strap on the near side has been cut. A bag hangs by one handle. Beyond it, a trunk is still strapped to the deck.</p><p>“How long did they give them to get out?” you ask.</p><p>“Less than it takes to work a buckle,” Miranda says.</p>';
+ b=panel('Thetis approach / transfer station','No pressure · no power<br>Interior temperature 41 K<br>No active transponders');
+ h='“It’s a waiting room,” Tomas says.<p>“You sound disappointed.”</p><p>“I’ve spent most of my professional life reading about the people who arranged the migration. I’d very much like to know something about the people who sat here.”</p>';
+ c=actions(button('lookBoard','Examine the departure board'),button('lookBag','Inspect the bag'),button(s.trunkStage||'trunk','Examine the trunk'),button('turnHome','Return to Luna'))
+ }else if(p==='trunk'||p==='unlocked'||p==='lid'){
+ const locked=p==='trunk',open=p==='lid';s.trunkStage=p;
+ t='The trunk';
+ a=trunkArt(p)+(locked?'<p>The trunk is strapped to the deck at the end of the bench. You brush a sleeve across the lid. The latch is up.</p><p>An open padlock hangs by the tip of its shackle from the eye of the hasp.</p>':open?'<p>The lid comes up a few centimeters at a time. Someone has packed the trunk very carefully. Two shirts, folded around a pair of shoes. A tin of buttons. A book in the space between the shoes.</p><p>A thumb’s width of green cloth shows above the heels.</p>':'<p>You slip the shackle out of the eye and put the lock in your suit pocket.</p><p>The lid is frozen to the rim.</p>');
+ b=panel('Personal effects / waiting room',locked?'Latch raised · padlock open':open?'Contents intact · one clothbound volume':'Padlock removed · latch clear');
+ h=locked?'“Would you leave it like that?” you ask.<p>“If I meant to come straight back,” Miranda says.</p>':open?'“Careful with the binding, Commander.”<p>“I know, Tomas.”</p><p>“I was going to offer to do it for you.”</p>':'Pri passes you a thin plastic wedge. “Start at the corner, Commander.”';
+ c=actions(locked?button('unlocked','Remove the padlock'):open?button('volume','Pick up the book'):button('lid','Open the trunk'),button('frost','Return to the waiting room'),button('turnHome','Return to Luna'))
+ }else if(p==='volume'||p==='leaf1'||p==='leaf2'||p==='backCover'){
+ const n=['volume','leaf1','leaf2','backCover'].indexOf(p);
+ collect('volumeNote');collect('scuttled');if(n===3){collect('outboundNote');collect('boardNote')}
+ t='Gods and Fighting Men';
+ const pages=[
+ '<p>The spine has been sewn back on by hand. Three generations of the same family have put their names inside the cover. The last entry is in pencil.</p>'+records.volumeNote[1]+'<p>“That’s a family heirloom, Commander,” Miranda says. “They brought it all the way from Geneva. If they were going on, why would they leave it behind?”</p><p>“They left in a hurry,” Tomas says. “I’ll grant you that.”</p><p>Adam breaks in from the shuttle. “Commander, we’ve got two more out here. Same hulls as the ones at the metalworks. Both stripped down to the drive mounts.”</p><p>“Can you tell what happened to them?”</p><p>“They scuttled them,” Pri says. “I’m looking at the cuts now.”</p><p>Miranda waits for you to close the channel.</p><p>“The migration was failing. I think we should file our report and burn back for Luna.”</p>',
+ '<div class="note"><b>Tuatha Dé Danann</b><p>The first pages have gone soft at the corners. Beside the names, someone has penciled in the sounds, a syllable at a time.</p></div><p>“Someone was learning to read it,” you say.</p><p>“Or reading it aloud,” Tomas says.</p>',
+ '<div class="note"><b>Ériu</b><p>The name is underlined twice. Whoever was practicing it pressed hard enough to leave the shape of the letters on the next three pages.</p></div><p>A narrow strip of folded paper sticks out beyond the last page.</p>',
+ '<p>The strip is the torn edge of a note tucked under the cloth on the inside of the back cover. You unfold it against the board.</p>'+records.outboundNote[1]+'<p>Pri reads the figures over your shoulder and checks the time on the departure board.</p><p>“I can get us there, Commander.”</p>'
+ ];
+ a=pages[n];b=panel('Personal effects / clothbound volume',['Front endpaper · inscription','Opening pages','A marked passage','Inside back cover'][n]);
+ h=n===3?'“You still want to go home?”<p>“Yes, Commander,” Miranda says. “I believe they meant to go there. I’d like some indication they had a ship left to do it in.”</p>':n===0?'“Tomas?”<p>He looks up. “Sorry. I was trying to work out how old the book was when they left Geneva.”</p>':'“Did they take anything off those ships?” you ask.<p>“Everything they could use,” Adam says. “Right down to the light fittings.”</p>';
+ c=actions(...(n<3?[button(['leaf1','leaf2','backCover'][n],['Turn the page','Flip ahead','Open the back cover'][n])]:[button('onward','Follow the coordinates')]),...(n?[button(['volume','leaf1','leaf2'][n-1],'Turn back a page')]:[]),button('scuttled','Review the hull survey'),button('lid','Put the book back'),button('turnHome','Report and return to Luna'))
+ }else if(p==='home5'){
+ t='The return flight';
+ a='<p>“File the report. Take us home.”</p><p>Miranda acknowledges the order. On the aft display the light over the airlock goes out as Adam reels in the power lead.</p>'+(s.items.includes('volumeNote')?'<p>Halfway to Luna you find Tomas in the galley, reading the same page on his slate.</p><p>“Still working on the translation?”</p><p>“It’s in English, Commander.”</p><p>He tilts the slate so you can see. It’s the inscription.</p>':'<p>The last image in your survey is of an empty waiting room. You spend some time looking at the cut straps before you close the file.</p>');
+ b=panel('Fleet / survey closed','Last confirmed stop · Thetis approach<strong>Destination unknown</strong>');
+ c=actions(button(s.departFrom||'frost','Reconsider at the station'),button('evidence','Review evidence'))
+ }else{
+ t='The last departure';
+ a='<p>“Lay in the course, Pri.”</p><p>Tomas is still beside the open trunk when you finish checking the room.</p><p>“We have the scan,” you tell him.</p><p>“I know.”</p><p>He tucks the note back under the cloth, fits the book between the shoes and closes the lid. You fish the padlock out of your pocket and hand it to him.</p><p>He hangs it back on the hasp. Open.</p>';
+ b=panel('Chapter five / complete','Thetis approach · outbound<strong>Course plotted from the folded note</strong>');
+ c=actions(button('mathis','Proceed to the waypoint'),button('outboundNote','Read the coordinates'),button('volumeNote','Read the inscription'),button('evidence','Review evidence'),button('backCover','Reconsider at the station'))
+ }
+ return '<div class="grid console ch3"><section><h2>'+t+'</h2>'+a+(h?hint(h):'')+'</section><aside>'+b+'<div class="label mission">Mission choices</div>'+c+'</aside></div>'
+}
+function thirdClick(id){
+ const go=p=>{s.page=p;render();return true};
+ if(id==='revisit')return go('mathis');
+ if(id==='repeat3'||id==='repeat4'){delete s.trunkStage;delete s.departFrom}
+ if(id==='repeat4'){
+  s.items=s.items.filter(k=>k!=='rendezvousNote'&&!Object.hasOwn(records,k)||['bearingNote','targetNote'].includes(k));return go('wreck')
+ }
+ if(id==='lookBoard'||id==='lookBag'){
+  show(id==='lookBoard'?'boardNote':'bagNote');return true
+ }
+ if(id==='turnHome'){s.departFrom=s.page;dialog('Close the survey','<p>Leave the transfer station and return to Luna?</p>'+actions(button('home5','Set course for Luna'),button('cancel','Stay at the station')));return true}
+ if(id==='home5')$('modal').close();
+ if(id==='repeat3'){
+  s.items=s.items.filter(k=>k!=='rendezvousNote'&&!Object.hasOwn(records,k));s.glass=blankGlass();return go('bearing')
+ }
+ if(id==='resetGlass'){s.glass=blankGlass();return go('glass')}
+ if(id==='assist'){
+ dialog('Pri / sight calibration','<p>“Use the sight at Sounding. Start with the bright star just right of centre near the top. The other two are below it, one well off to the right.”</p><details><summary>Ask Pri which way to turn it</summary><p>“Try thirty degrees clockwise, Commander. Put the pinhole about two thirds of the way across, just above the middle.”</p>'+actions(button('align','Let Pri line it up'))+'</details>');return true
+ }
+ if(id==='align'){$('modal').close();s.glass={x:395,y:185,turn:30,epoch:1,origin:1};return go('glass')}
+ if(id==='measure'){
+ if(!aim()){dialog('Sight / incomplete fix','<p>'+ $('read').textContent+'. All three rings must line up. Check the view and turn the paper.</p>');return true}
+ collect('bearingNote');return go('fix')
+ }
+ if(id==='project'){
+ if(!s.glass.epoch){dialog('Central / present orbit','<p>No works on the bearing today.</p><p>“How long’s that piece of paper been sitting there, Commander?” Pri asks.</p>');return true}
+ collect('targetNote');return go('orbit')
+ }
+ if(id.startsWith('study')){
+ const k=id.slice(5);collect(k);render(false);
+ const lines={cuts:'“Somebody took a saw to those,” Adam says. “Look how they’ve laid out the cuts. Hardly any waste.”',plates:'“Commander, somebody’s patched this thing.”<p>“With what?”</p><p>“Their ships.”</p>',stores:'“Those filters came in cases of twelve,” Pri says. “Whatever they were loading, they meant to breathe for a very long time.”'};
+ dialog(records[k][0],'<p>'+records[k][1]+'</p><p>'+lines[k]+'</p>'+(worked()?'<p>Adam unclips the dispatch pad from the wall.</p>':''));return true
+ }
+ if(id==='conclude'){dialog('Transmit survey','<p>File the loss assessment and return to Luna?</p>'+actions(button('filed','Transmit and return'),button('cancel','Resume survey')));return true}
+ if(id==='filed')$('modal').close();
+ return false
+}
+
+const finale=['mathis','reporting','burnHome','contact'];
+const rendezvousText='<div class="note">COVENANT FLOTILLA<br>Rendezvous ephemeris<br>Sector 12 · Mathis Ring<br>Last update · 11 days, 04:17 ago</div>';
+files.rendezvousNote=['Mathis · outer picket',rendezvousText];
+function fleetView(close){
+ let ships='';
+ for(let i=0;i<1200;i++){
+  const a=i*2.39996,r=Math.sqrt((i%173)/173),x=63+(i%7)*79+Math.cos(a)*r*61,y=122+Math.sin(i%7*1.03)*39+Math.sin(a)*r*32;
+  ships+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%23===0?1.9:i%5===0?1.1:.65)+'" fill="'+(i%4?'#ffc276':'#fff3ca')+'"/>'
+ }
+ const antenna='<g transform="translate(308 125) rotate(-19)" stroke="#0a1519" stroke-width="3" fill="#afab91"><path d="M-150 -9H155V9H-150Z"/><path d="M-165 -50H-51V50H-165ZM51 -50H165V50H51Z" fill="#38565a"/>'+Array.from({length:6},(_,i)=>'<path d="M-165 '+(i*16-40)+'h114m102 0h114M'+(i*18-156)+' -50v100m216 0v-100" stroke="#9eae99" stroke-width="1"/>').join('')+'<path d="M-34 -28H35L45 25L19 47H-17L-45 25Z"/><path d="M-62 -72Q0 39 62 -72L0 -47Z" fill="#e2cba3"/><path d="M0 -46V-93M-18 47L0 99L18 47"/><circle cy="-93" r="5" fill="#ffb664"/><path d="M-28 7H30V22H-28Z" fill="#283738"/><circle cx="18" cy="14" r="4" fill="#ffb45e" stroke="none"/></g>';
+ return '<svg viewBox="0 0 600 245" role="img" aria-label="'+(close?'Seven clusters of warm lights across the dark':'A radio dish and two broad panels against the stars')+'"><rect width="600" height="245" fill="#0e232b"/><g opacity=".5">'+stars(168)+'</g>'+(close?ships:antenna)+'</svg>'
+}
+function lastScene(p){
+ const again=button('revisit','Replay the rendezvous'),evidenceButton=button('evidence','Review evidence');
+ let t,a,b,c;
+ if(p==='mathis'){
+  collect('rendezvousNote');t='The outer picket';
+  a=fleetView(false)+'<p>“How old is it?” you ask.</p><p>“The transmitter?” Pri says. “I’d have to go out there and look.”</p><p>“The signal.”</p><p>She checks. “Eleven days.”</p><p>Tomas takes off his spectacles and cleans them on his shirt. He puts them back on and reads the date again.</p>'+hint('“The positions change,” Pri says. “I can put us in their path.”<p>“Have we sent this to Geneva?” you ask.</p><p>“No, Commander,” Miranda says. “The report’s ready whenever you are.”</p>');
+  b=panel('Mathis Ring / incoming signal','COVENANT FLOTILLA<br>Rendezvous ephemeris<br>Sector 12 · outer picket<strong>Last update · 11 days, 04:17 ago</strong>');
+  c=actions(button('contact','Find Covenant'),button('reporting','Report to Geneva'))
+ }else if(p==='reporting'){
+  t='The survey report';
+  a='<p>“Send it.”</p><p>Miranda transmits the survey, the coordinates from the book and the full text of the broadcast.</p><p>“Do you want to wait for a reply, Commander?”</p><p>“We can take it on the way home.”</p>';
+  b=panel('Argosy / outbound traffic','Destination · Geneva<br>Survey transmitted<br>Acknowledgment pending');
+  c=actions(button('burnHome','Plot return burn to Luna'))
+ }else if(p==='burnHome'){
+  t='The return burn';
+  a='<p>Pri puts the course up on the main display. You check the figures against your own and enter your authorization.</p><p>One more line appears.</p><div class="card burnRecord">ARGOSY / FLIGHT PLAN<br>DESTINATION · LUNA<br>RETURN BURN · PLOTTED<br><br>CONTINGENCY OMEGA... THRESHOLD UNRESOLVED</div>';
+  b=panel('Survey closed','Report transmitted · Geneva<br>Course filed · Luna');
+  c=actions(again,evidenceButton)
+ }else{
+  t='Five aboard';
+  a=fleetView(true)+'<p>By the time you match velocities, Adam has counted twelve hundred ships.</p><p>“Open a channel.”</p><p>Miranda nods.</p><p>“This is Commander Halcyon Grant of the survey vessel <i>Argosy</i>, Genevan Fleet. Five aboard.”</p><p>You take your thumb off the transmit key.</p><p>For two hundred years, no one in Geneva has heard a voice from the migration.</p><p>“<i>Argosy</i>, this is Covenant Flotilla Service Tender Nine. We have you in sight.”</p>';
+  b=panel('Flotilla rendezvous','Optical contact confirmed<strong>Covenant found</strong>');
+  c=actions(again,evidenceButton)
+ }
+ return '<div class="grid console ch3"><section><h2>'+t+'</h2>'+a+'</section><aside>'+b+'<div class="label mission">Mission choices</div>'+c+'</aside></div>'
+}
+
+function render(focus=true){
+ if(finale.includes(s.page)){
+  document.querySelector('.scene').hidden=true;
+  $('chapter').textContent='Argosy / Mission 06 · Rendezvous';document.title='Find Covenant · Rendezvous';
+  $('view').innerHTML=lastScene(s.page);$('status').textContent='';save();
+  if(focus){$('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'})}
+  return
+ }
+
+ if(third.includes(s.page)){
+  s.glass??=blankGlass();
+  delete s.glass.size;
+  document.querySelector('.scene').hidden=true;
+  const title=['bearing','glass','fix','orbit'].includes(s.page)?'03 · Bearings':['wreck','scan','filed','waypoint'].includes(s.page)?'04 · The debris field':'05 · Personal effects';
+  $('chapter').textContent='Argosy / Mission '+title;document.title='Find Covenant · '+title;
+  $('view').innerHTML=showThird(s.page);$('status').textContent='';
+  if(s.page==='glass')setupGlass();
+  save();if(focus){$('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'})}
+  return
+ }
+
+ const active=chapters.includes(s.page);
+ document.querySelector('.scene').hidden=active;
+ $('chapter').textContent=active?'Argosy / Mission 02 · The provisioning network':'Argosy / Mission 01 · The fabrication yard';
+ document.title=active?'Find Covenant · The Provisioning Network':'Find Covenant · The Fabrication Yard';
+ if(active){
+  $('view').innerHTML=second(s.page);$('status').textContent='';save();
+  if(focus){$('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'})}
+  return
+ }
+
+let a='',b='',t='',tag='',choices='',crew='',p=s.page;
+const back=button('yard','Return to the bay'),leave=button('leave','End survey');
+if(p==='brief'){
+tag='01  /  OPTICAL RETURN     +  04 DAYS';t='Four days';
+a='<p>“Commander?”</p><p>Tomas Saye was standing beside your workstation with the particular expression that generally preceded an amendment to the flight plan.</p><p>“How long, Tomas?”</p><p>“Four days.”</p><p>Across the bridge, Miranda closed her eyes.</p>';
+choices=actions(button('chart','Review trajectory'));
+crew=hint('“He’s had that chart open since breakfast,” Pri says. “Yesterday’s breakfast.”');
+b=panel('Genevan Fleet / survey complete','ARGOSY &nbsp; · &nbsp; INBOUND<br>Command &nbsp; Halcyon Grant<br>Destination &nbsp; Luna<strong>Return burn pending</strong>')+'<p class="small">You have the command. Examine the evidence and decide how far to follow it. Your field notes stay aboard this device.</p>'
+}else if(p==='chart'){
+tag='ARCHIVED SURVEY  /  TRAJECTORY 04';t='A familiar course';
+a='<p>You recognize the cluster before the coordinates finish loading. Years ago, as tactical officer, you plotted this very diversion. Commander Kim declined it.</p><p>“You kept those?”</p><p>“You kept those, Commander. I retrieved them from your navigation archive.”</p><p>Tomas thinks the bright returns among the rocks belong to a fabrication yard. If he’s right, it predates the first standardized equipment schedules.</p>';
+choices=actions(button('yard','Authorize diversion'),leave);
+b=panel('Central / flight assessment','Transit &nbsp; 4 days<br>Survey and recovery &nbsp; 3 days<br>Return reserves &nbsp; Adequate<strong>Extension at command discretion</strong>');
+crew=hint('“Seven days late,” Miranda says. “Four days to get there. He always leaves out the other three.”')
+}else if(p==='yard'){
+tag='DAY 04  /  ASSEMBLY BAY';t='The fabrication yard';
+a='<p>The last shift left a line of half-finished pump housings clamped to the bench. A carrier blocks the dispatch drawer. Someone has wedged a folded scrap of packaging under its retaining clip.</p><p>“Commander.” Miranda turns her helmet lamp on the latch. “I’ve seen one of those before.”</p>';
+choices=actions(button('photo','Compare surveys'),button('paper','Unfold scrap'),button(s.pin?'ledger':'carrier',s.pin?'Open dispatch drawer':'Inspect carrier'),leave);
+crew=hint('“On Phoebe we checked the power twice,” Miranda says. “The spring broke two of Bell’s fingers anyway. I’d like a look at the old survey photographs, Commander.”');
+b=panel('Central / local assessment','Drilling control assembly<br>External power &nbsp; Disconnected<strong>Stored mechanical energy unknown</strong>')+'<p class="small">No personnel or active transmitters detected. Recovery is optional.</p>'
+}else if(p==='carrier'){
+tag='BENCH 02  /  CARRIER';t='The lower pin';
+let y=45+s.load*24;
+a='<p>The motor in the service drawing is gone. You can reach the lower pin by hand if you slip two fingers through the gap beside the carrier. Above it, a collar turns one notch at a time.</p><svg class="diagram" viewBox="0 0 420 176" role="img" aria-label="Spring collar at notch '+s.load+' of two"><g stroke="#202921" fill="none" stroke-width="3"><path d="M100 12H250V161H100ZM174 12V160M123 144H230"/><path d="M145 '+(y+6)+Array.from({length:12},(_,i)=>'l'+(i%2?-58:58)+' '+((138-y)/12)).join('')+'"/><rect x="119" y="'+(y-5)+'" width="111" height="10" fill="#a04326"/><rect x="74" y="146" width="203" height="9" fill="#8a968e"/><path d="M62 45H99M62 69H99M62 93H99M266 150H300M231 '+y+'H296"/></g><g font-family="monospace" font-size="14"><text x="41" y="49">0</text><text x="41" y="73">1</text><text x="41" y="98">2</text><text x="304" y="'+(y+4)+'">COLLAR</text><text x="304" y="155">LOWER PIN</text></g></svg>';
+choices=actions(button('left','↶ Turn left'),button('right','Turn right ↷'),button('pull','Draw pin'),button('paper','Read scrap'),button('photo','Survey images'),back);
+crew=hint('Miranda brings up the Phoebe recovery images on your visor. “I had to pry that frame off Bell’s hand, Commander. Take the load off the pin first. Watch the gap between the coils.”');
+b=panel('Glove cam / manual release','Collar position &nbsp; '+s.load+' / 2<strong>'+(s.load?'Pressure on pin':'Pin clear of load')+'</strong>')
+}else if(p==='ledger'){
+collect('log');tag='DISPATCH OFFICE  /  DRAWER 02';t='The outstanding order';
+a='<p>Inside the drawer, a carbon copy curls away from its backing. Every vessel was allocated one identical set. The remaining stock was moved into a locker marked with the contents of a single set.</p>'+table+'<p>Which locker holds the balance?</p>';
+choices=actions(button('wrong','A · 2 / 1 / 4 / 3'),button('rightKit','B · 2 / 1 / 3 / 4'),button('double','C · 4 / 2 / 6 / 8'),back,leave);
+b=panel('Locker plates / quantity order','Valves · Regulators · Couplings · Actuators');
+crew=hint('Pri taps the two columns. “Start with what they made. Take away what went out the door. Do that for each row.”')
+}else if(p==='route'){
+collect('trace');tag='OUTER ARM  /  BERTH ASSIGNMENT';t='Leave the berth clear';
+a='<p>The locker is empty. Someone has written a forwarding instruction on the inside of the door.</p><div class="note">'+files.trace[1]+'</div><p>“If they were hauling finished parts,” Miranda says, “they’d have used the freight dock.”</p><p>Which berth would you search for the next record?</p>';
+choices=actions(button('dry','01 · Freight'),button('service','02 · Service'),button('end','03 · Tender'),button('ledger','Review ledger'),leave);
+b=panel('Yard plan / transfer lines','01 &nbsp; Rail crane · dry storage<br>02 &nbsp; Power · coolant return<br>03 &nbsp; Potable feed · small craft');
+crew=hint('“The ships were converted freighters,” Tomas says. “A tender could ferry supplies out to one.”')
+}else if(p==='end'){
+s.atBerth=true;tag='03  /  TENDER BERTH';t='One ship short';
+a='<p>There’s a rack of parts beside the water coupling. The wire around the handles is still twisted shut.</p><p>Pri reads the dispatch figures again. “Eighty-four sets made. Eighty-three issued.”</p><p>“A spare?” you ask.</p><p>Miranda wipes a film of frost from the berth plate.</p><p>“Then why give it a docking assignment?”</p>';
+choices=actions(button('recorder','Read tender recorder'),button('trace','Read instructions'),button('yard','Explore the yard'));
+crew=hint('Tomas runs a finger along the twisted wire. “Somebody went to the trouble of bringing all this out here after the last collection. I’d like to know when.”');
+b=panel('Chapter one / complete','Provisioning stop located<br>Collection &nbsp; Outstanding<strong>Next lead · Tender flight recorder</strong>')
+}else if(p==='injury'){
+tag='ARGOSY  /  RETURN BURN';t='Two fingers';
+a='<p>The pin comes out easily. You have just enough time to be surprised by that.</p><p>The carrier snaps shut across your glove.</p><p>“Commander. Look at me.”</p><p>Miranda has the pry bar in her hand. “When I lift it, pull straight back.”</p><p>By the time the swelling goes down enough for you to see the knuckles again, the <i>Argosy</i> is halfway home.</p><p>Miranda brings you the incident report. You try to take the slate with your left hand.</p><p>She waits for you to work it out.</p>';
+b=panel('Fleet medical / survey terminated','Grant, Halcyon<br>Left hand · two fractured fingers<br>Flight status · suspended<strong>Course set for Luna</strong>')+'<p class="small">The spring was still under load when you drew the pin. The dispatch drawer remains sealed.</p>';
+choices=actions(button('again','Start another mission'));
+}else{
+tag='LUNA  /  SURVEY CLOSED';t='Mission accomplished';
+a='<p>The <i>Argosy</i> berths at Luna with its survey complete. Your report earns a routine acknowledgment from Fleet.</p><p>Six weeks later, Tomas submits a request for four days of your time.</p>';
+choices=actions(button('resume','Revisit decision'));
+crew=hint('“I’ve put the trajectory back in your archive, Commander,” Tomas says. “For convenience.”');
+b=panel('Central / final disposition','Survey obligations fulfilled<strong>Further investigation deferred</strong>')
+}
+$('tag').textContent=tag;$('view').innerHTML='<div class="grid"><section><h2>'+t+'</h2>'+a+crew+'</section><aside>'+b+'<div class="label mission">Mission choices</div>'+choices+'</aside></div>';$('status').textContent='';save();if(focus){$('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'})}}
+$('log').onclick=()=>dialog('Field notes',s.items.length?s.items.map(id=>'<div class="line">'+button(id,files[id][0])+'</div>').join(''):'<p>Recovered documents will appear here.</p>');
+$('reset').onclick=()=>dialog('Restart mission','<p>Clear this mission’s progress and field notes?</p>'+actions(button('restart','Restart')));
+// Only the conversations about this assembly count as a safety briefing.
+document.addEventListener('click',e=>{
+ if(e.target.closest('details.hint:not([open]) summary') && ['yard','carrier'].includes(s.page)){
+  s.miranda=true;save()
+ }
+let id=e.target.closest('button')?.dataset.do;if(!id)return;
+if(thirdClick(id)||sectorClick(id))return;
+let say=t=>{$('status').textContent=t;$('status').scrollIntoView({block:'nearest'})};
+if(Object.hasOwn(files,id))return show(id);
+if(id==='again'){$('reset').click();return}
+if(id==='restart'){$('modal').close();s=fresh();window.scrollTo(0,0);return render(false)}
+if(id==='left'||id==='right'){let n=s.load+(id==='left'?-1:1);if(n<0||n>2)return say('The collar has reached its stop.');s.load=n;render(false);document.querySelector('[data-do="'+id+'"]').focus();return}
+if(id==='pull'){
+ if(!s.load){s.pin=true;id='ledger'}
+ else if(s.miranda || s.items.includes('paper') || $('view').querySelector('details[open]')){
+  return say(s.miranda?'Miranda catches your wrist. “Still under load, Commander.”':'You remember the first line on the scrap and ease your hand out. The spring is still compressed.')
+ }else{id='injury'}
+}
+if(id==='wrong'||id==='double')return say('The inventory won’t balance. Compare each quantity against the dispatch copy.');
+if(id==='dry'||id==='service')return say('The berth has no drinking water connection. Check the transfer lines.');
+if(id==='rightKit')id='route';
+if(id==='leave'){s.prev=s.page;id='home'}
+if(id==='resume')id=s.prev||'brief';
+s.page=id;render()
+});
+render(false)
+</script></body></html>
